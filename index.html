@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17324d">
+  <meta name="description" content="日本語文章の漢字の直後に（よみ）を自動付与し、TXT/HTMLで保存できるWebアプリ">
+  <title>かっこルビ生成器</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">科学の芽 制作補助</p>
+        <h1>かっこルビ生成器</h1>
+        <p class="hero-copy">漢字の直後に <strong>理科（りか）</strong> の形で読みを付けます。画像生成AIへ渡す原稿づくり向け。</p>
+      </div>
+      <div class="status-pill" id="engineStatus">読み辞書：未初期化</div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <div>
+          <p class="step">STEP 1</p>
+          <h2>原稿を貼り付ける</h2>
+        </div>
+        <div class="mini-actions">
+          <button class="button ghost" id="sampleBtn" type="button">10月号サンプル</button>
+          <button class="button ghost danger" id="clearBtn" type="button">クリア</button>
+        </div>
+      </div>
+
+      <textarea id="sourceText" spellcheck="false" placeholder="ここに原稿を貼り付けます"></textarea>
+
+      <details class="options" open>
+        <summary>変換設定</summary>
+        <div class="options-grid">
+          <label>
+            <span>かっこの種類</span>
+            <select id="bracketStyle">
+              <option value="full" selected>全角　漢字（かんじ）</option>
+              <option value="half">半角　漢字(かんじ)</option>
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="preserveExisting" checked>
+            <span>既にある読み指定を保持する</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="cleanupMarkdown" checked>
+            <span>**** やMarkdownリンクの残骸を整理する</span>
+          </label>
+        </div>
+
+        <label class="dictionary-label">
+          <span>読み上書き辞書 <small>（任意・1行1語「表記=よみ」）</small></span>
+          <textarea id="customDictionary" spellcheck="false" placeholder="錯視=さくし&#10;可塑性=かそせい"></textarea>
+        </label>
+      </details>
+
+      <button class="button primary big" id="convertBtn" type="button">
+        漢字の後ろに（よみ）を付ける
+      </button>
+      <p class="note">初回だけ辞書データを読み込むため、数秒かかることがあります。ネット接続が必要です。</p>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-head">
+        <div>
+          <p class="step">STEP 2</p>
+          <h2>変換結果</h2>
+        </div>
+        <div class="result-stats">
+          <span id="rubyCount">0 読み</span>
+          <span id="unreadCount">未変換 0</span>
+        </div>
+      </div>
+
+      <textarea id="outputText" spellcheck="false" placeholder="変換結果がここに表示されます"></textarea>
+
+      <div id="warningBox" class="warning-box" hidden>
+        <strong>要確認</strong>
+        <p id="warningText"></p>
+      </div>
+
+      <div class="output-actions">
+        <button class="button primary" id="copyBtn" type="button">全文コピー</button>
+        <button class="button secondary" id="saveTxtBtn" type="button">TXTで保存</button>
+        <button class="button secondary" id="saveHtmlBtn" type="button">HTMLで保存</button>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-head">
+          <h3>プレビュー</h3>
+          <span>画像生成AIへ渡す前の確認用</span>
+        </div>
+        <article id="preview" class="preview">
+          <p class="placeholder">変換するとここにプレビューされます。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>変換処理はブラウザ内で行います。読み解析には Kuroshiro 系の日本語形態素解析を利用します。</p>
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
